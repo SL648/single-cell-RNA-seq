@@ -1,9 +1,9 @@
 PDE_GENES <- c(
   "PDE1A","PDE1B","PDE1C","PDE2A","PDE3A","PDE3B",
-  "PDE4A","PDE4B","PDE4C","PDE4D","PDE5A","PDE7A","PDE8A","PDE9A"
+  "PDE4A","PDE4B","PDE4C","PDE4D","PDE5A","PDE7A","PDE8A","PDE8B","PDE9A"
 )
 
-mech_tbl <- readxl::read_excel("Mechanosensitive_Protein_list_updated.xlsx")
+mech_tbl <- readxl::read_excel(MECH_XLSX)
 mech_tbl$gene <- toupper(trimws(mech_tbl[["Gene Name"]]))
 mech_tbl$type <- trimws(as.character(mech_tbl[["Type"]]))
 mech_tbl <- mech_tbl[!is.na(mech_tbl$gene) & mech_tbl$gene != "", c("gene", "type")]

@@ -58,6 +58,9 @@ add_symbol_from_ensembl <- function(df, ensembl_col = "ensembl") {
   # Keep first mapping per ENSEMBL to avoid accidental length inflation / ambiguity.
   mp <- mp[!duplicated(mp$ENSEMBL), , drop = FALSE]
   df$symbol <- mp$SYMBOL[match(df$ensembl_clean, mp$ENSEMBL)]
+  # Two Ensembl records currently map to PDE8B in org.Hs.eg.db. Retain the
+  # canonical PDE8B record used in this analysis and exclude the duplicate.
+  df$symbol[df$ensembl_clean == "ENSG00000284762"] <- NA_character_
   df
 }
 
