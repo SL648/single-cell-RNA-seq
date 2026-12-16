@@ -115,7 +115,7 @@ for (g in c("Donor", "DCM")) {
     facet_grid(category ~ ., scales = "free_y", space = "free_y") +
     theme_bw(base_size = 8) + theme(panel.grid.minor = element_blank(), strip.background = element_rect(fill = "grey95"), strip.text.y = element_text(angle = 0, size = 7.5),
                                      axis.text.x = element_text(size = 8.5), plot.title = element_text(size = 10)) +
-    labs(title = paste0(g, ": mechanosensitive list (48 genes)"), x = NULL, y = NULL)
+    labs(title = paste0(g, ": mechanosensitive list (44 genes)"), x = NULL, y = NULL)
   save2(p, paste0("Fig3", ifelse(g == "Donor", "a", "b"), "_mechanosensitive_dotplot_", g), 12, 22)
 }
 

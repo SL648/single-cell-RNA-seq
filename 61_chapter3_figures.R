@@ -77,7 +77,7 @@ x2 <- ag[ag$gene %in% PDE, ]; x2$gene <- factor(x2$gene, rev(PDE))
 F2 <- dotp(x2, "PDE family across cardiac cell types") + facet_grid(. ~ cond)
 save2(F2, "Fig2_PDE_family_dotplot", 14, 5.2)
 x3 <- ag[ag$gene %in% MECH, ]; x3$category <- ML$category[match(x3$gene, ML$gene)]; x3$gene <- factor(x3$gene, rev(MECH))
-F3 <- dotp(x3, "Mechanosensitive candidate list (48 genes) across cardiac cell types") +
+F3 <- dotp(x3, "Mechanosensitive candidate list (44 genes) across cardiac cell types") +
   facet_grid(category ~ cond, scales = "free_y", space = "free_y") + theme(strip.text.y = element_text(angle = 0, size = 7))
 save2(F3, "Fig3_mechanosensitive_dotplot", 15, 12)
 
@@ -215,6 +215,6 @@ for (ct in c("CM", "EC")) {
   d <- read.csv(f, stringsAsFactors = FALSE); d <- d[!is.na(d$symbol) & !duplicated(d$symbol), ]
   save2(volc(d, paste0(CTLAB[ct], ": LV free wall only, DCM vs donor (supplementary)"), c(PDE, MECH)), paste0("Supp_", ct, "_LVfreewall_DCM_vs_donor_volcano"), 6.5, 6)
 }
-file.copy("mech_list_2026Dec/mech_candidates_full.csv", file.path(OUT, "Supp_table_mechanosensitive_candidates_837.csv"), overwrite = TRUE)
-file.copy("mech_list_2026Dec/mech_main_list_FINAL.csv", file.path(OUT, "Table_mechanosensitive_main_list_48.csv"), overwrite = TRUE)
+file.copy("mech_list_2026Dec/mech_candidates_full.csv", file.path(OUT, "Supp_table_mechanosensitive_candidates_794.csv"), overwrite = TRUE)
+file.copy("mech_list_2026Dec/mech_main_list_FINAL.csv", file.path(OUT, "Table_mechanosensitive_main_list_44.csv"), overwrite = TRUE)
 message("F1-F9 done")

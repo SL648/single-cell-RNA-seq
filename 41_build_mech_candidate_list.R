@@ -33,11 +33,7 @@ lit <- readxl::read_excel(file.path("..", "Mechanosensitive_Protein_list_updated
 lit <- data.frame(gene = toupper(trimws(lit[["Gene Name"]])), type = trimws(gsub(" ", " ", lit[["Type"]])), stringsAsFactors = FALSE)
 lit <- lit[!is.na(lit$gene) & lit$gene != "" & !duplicated(lit$gene), ]
 
-IPMS <- c("A2M","AEBP1","ANK1","ANK3","ATP1A1","ATP2A2","BARD1","BTBD10","C3","CAPN1","CCDC30","CP","DCST1",
-          "DYNC1I2","DYSF","EEF1A1P5","EHBP1","FAM13C","FAM184B","FLNA","FLNC","FN1","GPATCH8","GPR22","GRK2",
-          "GTF3C1","HDAC11","HDAC5","HPX","IQCF2","ITGAL","LETM1","MAST2","MMP9","PLK4","PNMA8A","RASGRP3","RHAG",
-          "RHD","SDR39U1","SEMA4B","SLC25A3","SLC25A4","SLC2A1","SLC35G1","SLC4A1","SMARCA2","SPG11","SRP72","SYK",
-          "THBS1","TLN1","TSSK1B","TTN","UACA","ZBED8")
+IPMS <- character(0)   # no-IPMS rerun: IP-MS is not a selection source (3 sources only)
 CLINGEN <- c(ACTN2="Definitive", BAG3="Definitive", DES="Definitive", DSP="Definitive", FLNC="Definitive", LMNA="Definitive",
              LMOD2="Definitive", MYH7="Definitive", `NKX2-5`="Definitive", PLN="Definitive", PPP1R13L="Definitive",
              RBM20="Definitive", SCN5A="Definitive", TNNC1="Definitive", TNNT2="Definitive", TTN="Definitive",
